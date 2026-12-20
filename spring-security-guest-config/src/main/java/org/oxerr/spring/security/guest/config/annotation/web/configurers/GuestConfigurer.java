@@ -21,7 +21,7 @@ public final class GuestConfigurer<H extends HttpSecurityBuilder<H>>
 
 	@Override
 	protected RequestMatcher createLoginProcessingUrlMatcher(String loginProcessingUrl) {
-		return new AntPathRequestMatcher("/");
+		return new AntPathRequestMatcher("/", null);
 	}
 
 	@Override
