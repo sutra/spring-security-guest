@@ -1,6 +1,9 @@
 package org.oxerr.spring.security.guest.authentication;
 
+import java.util.Collection;
+
 import org.springframework.security.authentication.AbstractAuthenticationToken;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 public class GuestAuthenticationToken extends AbstractAuthenticationToken {
@@ -10,7 +13,7 @@ public class GuestAuthenticationToken extends AbstractAuthenticationToken {
 	private Object principal;
 
 	public GuestAuthenticationToken(String clientToken) {
-		super(null);
+		super((Collection<GrantedAuthority>) null);
 		this.principal = clientToken;
 		setAuthenticated(false);
 	}

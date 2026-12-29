@@ -6,7 +6,7 @@ import org.oxerr.spring.security.guest.web.authentication.GuestAuthenticationFil
 import org.springframework.security.config.annotation.web.HttpSecurityBuilder;
 import org.springframework.security.config.annotation.web.configurers.AbstractAuthenticationFilterConfigurer;
 import org.springframework.security.web.authentication.AnonymousAuthenticationFilter;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.security.web.util.matcher.RequestMatcher;
 
 public final class GuestConfigurer<H extends HttpSecurityBuilder<H>>
@@ -21,11 +21,11 @@ public final class GuestConfigurer<H extends HttpSecurityBuilder<H>>
 
 	@Override
 	protected RequestMatcher createLoginProcessingUrlMatcher(String loginProcessingUrl) {
-		return new AntPathRequestMatcher("/", null);
+		return PathPatternRequestMatcher.pathPattern("/");
 	}
 
 	@Override
-	public void init(H http) throws Exception {
+	public void init(H http) {
 		super.init(http);
 
 		GuestAuthenticationProvider guestAuthenticationProvider = new GuestAuthenticationProvider(
@@ -35,7 +35,7 @@ public final class GuestConfigurer<H extends HttpSecurityBuilder<H>>
 	}
 
 	@Override
-	public void configure(H http) throws Exception {
+	public void configure(H http) {
 
 		// Make sure the filter be registered in
 		// org.springframework.security.config.annotation.web.builders.FilterComparator
