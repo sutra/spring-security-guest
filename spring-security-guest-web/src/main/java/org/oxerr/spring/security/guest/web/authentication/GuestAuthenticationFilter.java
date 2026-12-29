@@ -13,7 +13,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.util.Assert;
 
 public class GuestAuthenticationFilter extends AbstractAuthenticationProcessingFilter {
@@ -21,7 +21,7 @@ public class GuestAuthenticationFilter extends AbstractAuthenticationProcessingF
 	private String headerName = "X-Client-Token";
 
 	public GuestAuthenticationFilter() {
-		super(new AntPathRequestMatcher("/**", ""));
+		super(PathPatternRequestMatcher.pathPattern("/**"));
 	}
 
 	@Override
